@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cli-anything-itsaplan"
+version = "0.1.0"
+description = "CLI-Anything agent-native CLI and local stdio MCP server for It's a Plan"
+readme = "cli_anything/itsaplan/README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "click>=8.0.0",
+]
+
+[project.optional-dependencies]
+tcp = ["psycopg[binary]>=3.1.0"]
+repl = ["prompt_toolkit>=3.0.0"]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+cli-anything-itsaplan = "cli_anything.itsaplan.itsaplan_cli:main"
+itsaplan-local-mcp = "cli_anything.itsaplan.mcp_server:main"
+
+[tool.setuptools.packages.find]
+include = ["cli_anything.*"]
+
+[tool.setuptools.package-data]
+"cli_anything.itsaplan" = ["skills/*.md", "README.md"]
